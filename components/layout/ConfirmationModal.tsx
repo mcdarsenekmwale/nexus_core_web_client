@@ -148,7 +148,7 @@ export default function ConfirmationModal({
 
   return (
     <div 
-      className="modal-backdrop show" 
+      className="modal modal-backdrop show" 
       style={{ 
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
         backdropFilter: 'blur(4px)'

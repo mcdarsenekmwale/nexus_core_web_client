@@ -45,13 +45,33 @@ module.exports = mod;
 "use strict";
 
 __turbopack_context__.s([
-    "validateTicketData",
-    ()=>validateTicketData,
+    "ApiError",
+    ()=>ApiError,
+    "RateLimiter",
+    ()=>RateLimiter,
+    "forwardToService",
+    ()=>forwardToService,
+    "getUserIdFromRequest",
+    ()=>getUserIdFromRequest,
+    "validatePasswordData",
+    ()=>validatePasswordData,
+    "validateProfileData",
+    ()=>validateProfileData,
+    "validateRequiredFields",
+    ()=>validateRequiredFields,
     "withErrorHandler",
     ()=>withErrorHandler
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$3_$40$babel$2b$core$40$7$2e$28$2e$5_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_sass$40$1$2e$94$2e$2$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.3_@babel+core@7.28.5_react-dom@19.2.0_react@19.2.0_sass@1.94.2/node_modules/next/server.js [app-route] (ecmascript)");
 ;
+class ApiError extends Error {
+    statusCode;
+    details;
+    constructor(message, statusCode, details){
+        super(message), this.statusCode = statusCode, this.details = details;
+        this.name = 'ApiError';
+    }
+}
 async function withErrorHandler(handler) {
     try {
         return await handler();
@@ -60,8 +80,11 @@ async function withErrorHandler(handler) {
         // Determine appropriate status code
         let statusCode = 500;
         let errorMessage = 'Internal server error';
-        if (error instanceof Error) {
-            if (error.message.includes('Failed to fetch')) {
+        if (error instanceof ApiError) {
+            statusCode = error.statusCode;
+            errorMessage = error.message;
+        } else if (error instanceof Error) {
+            if (error.message.includes('Failed to fetch') || error.message.includes('Service')) {
                 statusCode = 503;
                 errorMessage = 'Service temporarily unavailable';
             } else if (error.message.includes('not found')) {
@@ -70,13 +93,12 @@ async function withErrorHandler(handler) {
             } else if (error.message.includes('required') || error.message.includes('Missing')) {
                 statusCode = 400;
                 errorMessage = error.message;
-            } else if (error.message?.includes('permission')) {
-                return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$3_$40$babel$2b$core$40$7$2e$28$2e$5_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_sass$40$1$2e$94$2e$2$2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
-                    success: false,
-                    error: 'Access denied'
-                }, {
-                    status: 403
-                });
+            } else if (error.message.includes('permission') || error.message.includes('unauthorized')) {
+                statusCode = 403;
+                errorMessage = 'Access denied';
+            } else if (error.message.includes('validation')) {
+                statusCode = 422;
+                errorMessage = error.message;
             } else {
                 errorMessage = error.message;
             }
@@ -85,34 +107,142 @@ async function withErrorHandler(handler) {
             success: false,
             error: errorMessage,
             ...("TURBOPACK compile-time value", "development") === 'development' && {
-                stack: error instanceof Error ? error.stack : undefined
+                details: error instanceof Error ? error.stack : undefined,
+                originalError: error
             }
         }, {
             status: statusCode
         });
     }
 }
-function validateTicketData(data) {
+async function forwardToService(serviceName, path, request, options) {
+    const baseUrl = ("TURBOPACK compile-time value", "http://localhost:3001") || 'http://localhost:3001';
+    const url = `${baseUrl}/api/${serviceName}${path}`;
+    const headers = {};
+    // Forward important headers
+    const forwardHeaders = [
+        'authorization',
+        'content-type',
+        'accept',
+        'x-request-id',
+        'x-user-id',
+        'x-organization-id'
+    ];
+    request.headers.forEach((value, key)=>{
+        if (forwardHeaders.includes(key.toLowerCase())) {
+            headers[key] = value;
+        }
+    });
+    // Add API key for service authentication
+    const serviceApiKey = process.env[`${serviceName.toUpperCase().replace('-', '_')}_API_KEY`];
+    if (serviceApiKey) {
+        headers['x-api-key'] = serviceApiKey;
+    }
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            ...headers,
+            'x-forwarded-for': request.headers.get('x-forwarded-for') || '',
+            'x-real-ip': request.headers.get('x-real-ip') || '',
+            'user-agent': request.headers.get('user-agent') || '',
+            ...options?.headers
+        }
+    });
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new ApiError(`Service ${serviceName} responded with ${response.status}: ${errorText}`, response.status, errorText);
+    }
+    return response;
+}
+function validateProfileData(data) {
     const errors = [];
-    if (!data.title?.trim()) {
-        errors.push('Title is required');
+    if (!data.email?.trim()) {
+        errors.push('Email is required');
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        errors.push('Invalid email format');
     }
-    if (!data.description?.trim()) {
-        errors.push('Description is required');
+    if (!data.firstName?.trim()) {
+        errors.push('First name is required');
     }
-    if (!data.category) {
-        errors.push('Category is required');
+    if (!data.lastName?.trim()) {
+        errors.push('Last name is required');
     }
-    if (data.title && data.title.length > 255) {
-        errors.push('Title must be less than 255 characters');
-    }
-    if (data.description && data.description.length > 5000) {
-        errors.push('Description must be less than 5000 characters');
+    if (data.phone && !/^[\+]?[1-9][\d]{0,15}$/.test(data.phone.replace(/[^0-9+]/g, ''))) {
+        errors.push('Invalid phone number format');
     }
     return {
         isValid: errors.length === 0,
         errors
     };
+}
+function validatePasswordData(data) {
+    const errors = [];
+    if (!data.currentPassword?.trim()) {
+        errors.push('Current password is required');
+    }
+    if (!data.newPassword?.trim()) {
+        errors.push('New password is required');
+    } else if (data.newPassword.length < 8) {
+        errors.push('New password must be at least 8 characters');
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(data.newPassword)) {
+        errors.push('Password must contain uppercase, lowercase, and numbers');
+    }
+    if (data.newPassword !== data.confirmPassword) {
+        errors.push('New passwords do not match');
+    }
+    return {
+        isValid: errors.length === 0,
+        errors
+    };
+}
+async function getUserIdFromRequest(request) {
+    const authHeader = request.headers.get('authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+        return null;
+    }
+    const token = authHeader.substring(7);
+    // In production, you'd verify JWT token
+    // For now, return a mock user ID
+    try {
+        // Decode token to get user ID (simplified)
+        const parts = token.split('.');
+        if (parts.length === 3) {
+            const payload = JSON.parse(atob(parts[1]));
+            return payload.sub || payload.userId || null;
+        }
+    } catch (error) {
+        console.error('Error decoding token:', error);
+    }
+    return null;
+}
+function validateRequiredFields(body, requiredFields) {
+    const missingFields = [];
+    requiredFields.forEach((field)=>{
+        if (!body[field] || typeof body[field] === 'string' && body[field].trim() === '') {
+            missingFields.push(field);
+        }
+    });
+    return missingFields;
+}
+class RateLimiter {
+    static requests = new Map();
+    static check(identifier, limit, windowMs) {
+        const now = Date.now();
+        const record = this.requests.get(identifier);
+        if (!record || now > record.resetTime) {
+            // Reset or create new record
+            this.requests.set(identifier, {
+                count: 1,
+                resetTime: now + windowMs
+            });
+            return true;
+        }
+        if (record.count >= limit) {
+            return false;
+        }
+        record.count++;
+        return true;
+    }
 }
 }),
 "[project]/clients/web-app/app/api/assets/requests/[id]/route.ts [app-route] (ecmascript)", ((__turbopack_context__) => {
@@ -148,7 +278,7 @@ async function GET(request, { params }) {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'API-Key': process.env.ASSET_SERVICE_API_KEY || '',
+                'API-Key': process.env.DATA_API_KEY || '',
                 'X-Request-ID': crypto.randomUUID()
             },
             next: {
@@ -209,7 +339,7 @@ async function PATCH(request, { params }) {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
-                'API-Key': process.env.ASSET_SERVICE_API_KEY || '',
+                'API-Key': process.env.DATA_API_KEY || '',
                 'X-Request-ID': crypto.randomUUID()
             },
             body: JSON.stringify(body)

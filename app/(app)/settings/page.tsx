@@ -5,17 +5,7 @@ export default function SettingsPage() {
   return (
     <div className="row">
       {/* Main Content Column - Scrollable */}
-      <div className="col-xl-8">
-        <div className="mb-4">
-          <h1 className="h4 text-body mb-1">Settings</h1>
-          <p className="text-muted text-xs">Manage your account and organization preferences</p>
-        </div>
-
-        <div className="settings-sections">
-          <ProfileSection />
-       
-        </div>
-      </div>
+  
 
       {/* Sidebar Column - Static */}
       <div className="col-xl-4">
