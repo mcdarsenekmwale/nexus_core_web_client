@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 34, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/settings/%5Bsettings%5D/page.tsx"],"sourcesContent":["import React from \"react\";\n\ninterface PageProps {\n    params: Promise<{ settings: string }>;\n  }\n\nexport default function Page({params}: PageProps) {\n\n    const {settings} = React.use(params);\n    return (\n        <div className=\"text-uppercase\">{settings}</div>\n    );\n}"],"names":[],"mappings":";;;;;AAAA;;;AAMe,SAAS,KAAK,EAAC,MAAM,EAAY;IAE5C,MAAM,EAAC,QAAQ,EAAC,GAAG,4WAAK,CAAC,GAAG,CAAC;IAC7B,qBACI,0YAAC;QAAI,WAAU;kBAAkB;;;;;;AAEzC"}}]
+}

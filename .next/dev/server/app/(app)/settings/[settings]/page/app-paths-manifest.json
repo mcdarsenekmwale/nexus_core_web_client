@@ -1,0 +1,3 @@
+{
+  "/(app)/settings/[settings]/page": "app/(app)/settings/[settings]/page.js"
+}

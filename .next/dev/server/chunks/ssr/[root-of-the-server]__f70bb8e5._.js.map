@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 30, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/dashboard/page.tsx"],"sourcesContent":["import DashboardContent from '../../../components/dashboard/DashboardContent';\n\nexport default function DashboardPage() {\n  return <DashboardContent />;\n}"],"names":[],"mappings":";;;;;;;;;;;;AAEe,SAAS;IACtB,qBAAO,0YAAC;;;;;AACV"}}]
+}

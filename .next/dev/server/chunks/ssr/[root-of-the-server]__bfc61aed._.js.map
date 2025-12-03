@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 30, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/settings/%5Bsection%5D/page.tsx"],"sourcesContent":["import React from \"react\";\n\ninterface PageProps {\n    params: Promise<{ section: string }>;\n}\n\nexport default function SettingsSections({children}: { children: React.ReactNode }, {params}: PageProps) {\n     // Use React.use() to unwrap the params promise\n  const { section } = React.use(params);\n\n    return (\n        <div>\n            <h1>{section}</h1>\n            {children}\n        </div>\n    );\n}"],"names":[],"mappings":";;;;;AAAA;;;AAMe,SAAS,iBAAiB,EAAC,QAAQ,EAAgC,EAAE,EAAC,MAAM,EAAY;IAClG,+CAA+C;IAClD,MAAM,EAAE,OAAO,EAAE,GAAG,4WAAK,CAAC,GAAG,CAAC;IAE5B,qBACI,0YAAC;;0BACG,0YAAC;0BAAI;;;;;;YACJ;;;;;;;AAGb"}}]
+}

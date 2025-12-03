@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 30, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/leave/page.tsx"],"sourcesContent":["export default function LeavePage() {\n    return (\n        <div></div>\n    );\n}"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACpB,qBACI,0YAAC;;;;;AAET"}}]
+}

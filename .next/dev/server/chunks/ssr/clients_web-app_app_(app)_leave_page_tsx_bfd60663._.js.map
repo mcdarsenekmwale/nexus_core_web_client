@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/leave/page.tsx"],"sourcesContent":["'use client';\n\nimport { useUser } from \"@clerk/nextjs\";\nimport LeaveManagement from \"../../../components/attendance/LeaveManagement\";\nimport {  LeaveRequest, AttendanceRecord } from '../../../types/Attendance';\n\nexport default function LeavePage() {\n\n    const { user } = useUser();\n\n    return (\n        <>\n        <LeaveManagement \n              userId={user?.id} \n              onLeaveUpdate={()=>{\n                console.log('Done');\n                \n              }}\n            />\n        </>\n    );\n}"],"names":[],"mappings":";;;;;AAEA;;;;;;AAFA;;;;AAMe,SAAS;IAEpB,MAAM,EAAE,IAAI,EAAE,GAAG,IAAA,oSAAO;IAExB,qBACI;kBACA,cAAA,0YAAC;YACK,QAAQ,MAAM;YACd,eAAe;gBACb,QAAQ,GAAG,CAAC;YAEd;;;;;;;AAId"}}]
+}

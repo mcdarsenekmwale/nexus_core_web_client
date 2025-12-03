@@ -1,0 +1,22 @@
+{
+  "app": {
+    "[project]/clients/web-app/app/(app)/assets/page": [],
+    "[project]/clients/web-app/app/(app)/dashboard/page": [],
+    "[project]/clients/web-app/app/(app)/profile/page": [],
+    "[project]/clients/web-app/app/(app)/projects/page": [],
+    "[project]/clients/web-app/app/(app)/requests/[id]/page": [],
+    "[project]/clients/web-app/app/(app)/requests/new/page": [],
+    "[project]/clients/web-app/app/(app)/requests/page": [],
+    "[project]/clients/web-app/app/(app)/settings/[section]/page": [],
+    "[project]/clients/web-app/app/(app)/settings/[settings]/page": [],
+    "[project]/clients/web-app/app/(app)/settings/page": [],
+    "[project]/clients/web-app/app/(app)/tasks/page": [],
+    "[project]/clients/web-app/app/(app)/team/page": [],
+    "[project]/clients/web-app/app/(app)/tickets/page": [],
+    "[project]/clients/web-app/app/_not-found/page": [],
+    "[project]/clients/web-app/app/page": []
+  },
+  "appUsingSizeAdjust": false,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

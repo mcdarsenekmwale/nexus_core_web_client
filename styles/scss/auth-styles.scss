@@ -1,0 +1,622 @@
+// Authentication specific styles
+// This file contains all styles for login, signup, and authentication pages
+
+// Auth container styles
+.auth-container {
+    min-height: 100vh;
+    background: $nexus-bg-gradient;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+  }
+  
+  .auth-card {
+    background: $nexus-card-gradient;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: $box-shadow-lg;
+    border-radius: $border-radius-lg;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .auth-brand {
+    text-align: center;
+    margin-bottom: 2rem;
+    
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      background: $nexus-primary;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      
+      svg {
+        width: 24px;
+        height: 24px;
+        color: white;
+      }
+    }
+    
+    .brand-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, $nexus-primary, $nexus-primary-light);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    
+    .brand-tagline {
+      color: $nexus-secondary;
+      font-size: 1rem;
+    }
+  }
+
+  //
+  .cl-cardBox{
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    -webkit-box-align: stretch;
+    align-items: stretch;
+    -webkit-box-pack: start;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    isolation: isolate;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .cl-footer{
+    background: none !important;
+  }
+
+  .cl-internal-x0fvpz{
+    display: none !important;
+  }
+  .cl-header{
+    display: none !important;
+  }
+  
+  // Clerk component overrides for auth pages
+  .cl-rootBox {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .cl-card {
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  
+  .cl-header {
+    text-align: center !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .cl-headerTitle {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    color: $nexus-primary-dark !important;
+    line-height: 1.2 !important;
+  }
+  
+  .cl-headerSubtitle {
+    color: $nexus-secondary !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    margin-top: 0.5rem !important;
+  }
+  
+  // Form fields
+  .cl-form {
+    width: 100% !important;
+    
+    .cl-formField {
+      margin-bottom: 1.5rem !important;
+      width: 100% !important;
+    }
+  }
+  
+  .cl-formFieldInput {
+    border-radius: $border-radius !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.2s ease !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    background: white !important;
+    
+    &::placeholder {
+      color: #94a3b8 !important;
+    }
+    
+    &:focus {
+      border-color: $nexus-primary !important;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+      outline: none !important;
+    }
+  }
+  
+  .cl-formFieldLabel {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    color: $nexus-secondary-dark !important;
+    display: block !important;
+  }
+  
+  // Buttons
+  .cl-formButtonPrimary {
+    background: $nexus-primary !important;
+    border-radius: $border-radius !important;
+    border: none !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    margin-top: 0.5rem !important;
+    
+    &:hover {
+      background: $nexus-primary-dark !important;
+      transform: translateY(-1px);
+      box-shadow: $box-shadow-lg !important;
+    }
+    
+    &:focus {
+      outline: none !important;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3) !important;
+    }
+  }
+  
+  // Links
+  .cl-footerActionLink {
+    color: $nexus-primary !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+    
+    &:hover {
+      color: $nexus-primary-dark !important;
+      text-decoration: underline !important;
+    }
+  }
+  
+  .cl-formResendCodeLink {
+    @extend .cl-footerActionLink;
+  }
+  
+  // Social buttons
+  .cl-socialButtonsBlock {
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .cl-socialButtonsBlockButton {
+    border-radius: $border-radius !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.2s ease !important;
+    padding: 0.75rem 1rem !important;
+    font-weight: 500 !important;
+    background: white !important;
+    
+    &:hover {
+      border-color: $nexus-primary !important;
+      transform: translateY(-1px);
+      box-shadow: $box-shadow !important;
+    }
+  }
+  
+  // Divider
+  .cl-dividerLine {
+    background: #e2e8f0 !important;
+    margin: 1.5rem 0 !important;
+  }
+  
+  .cl-dividerText {
+    color: $nexus-secondary !important;
+    font-size: 0.875rem !important;
+    background: white !important;
+    padding: 0 1rem !important;
+  }
+  
+  // Form actions
+  .cl-formFieldAction {
+    color: $nexus-primary !important;
+    font-weight: 500 !important;
+  }
+  
+  // Alert and message styles
+  .cl-formFieldSuccessText {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: $nexus-success !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    
+    &::before {
+      content: '✓';
+      font-weight: bold;
+    }
+  }
+  
+  .cl-formFieldErrorText {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: $nexus-error !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    
+    &::before {
+      content: '!';
+      font-weight: bold;
+    }
+  }
+  
+  .cl-alert {
+    border-radius: $border-radius !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  // Loading states
+  .cl-formButtonPrimary {
+    position: relative;
+    overflow: hidden;
+    
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+  }
+  
+  // Identity preview
+  .cl-identityPreview {
+    border: 2px solid #e2e8f0 !important;
+    border-radius: $border-radius !important;
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .cl-identityPreviewEditButton {
+    background: transparent !important;
+    border: 1px solid #d1d5db !important;
+    color: $nexus-secondary !important;
+    border-radius: $border-radius-sm !important;
+    font-size: 0.875rem !important;
+    padding: 0.375rem 0.75rem !important;
+    
+    &:hover {
+      background: #f9fafb !important;
+      border-color: $nexus-primary !important;
+      color: $nexus-primary !important;
+    }
+  }
+  
+  // Feature items for sign-up page
+  .feature-item {
+    text-align: center;
+    padding: 0.5rem;
+    
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, $nexus-primary, $nexus-primary-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem;
+      
+      svg {
+        color: white;
+        width: 20px;
+        height: 20px;
+      }
+    }
+    
+    .feature-text {
+      font-size: 0.75rem;
+      color: $nexus-secondary;
+      font-weight: 500;
+    }
+  }
+  
+  // Trust indicators
+  .trust-indicators {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    
+    .trust-item {
+      text-align: center;
+      padding: 0 0.5rem;
+      
+      .trust-icon {
+        width: 32px;
+        height: 32px;
+        background: $nexus-primary-50;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.5rem;
+        
+        svg {
+          color: $nexus-primary;
+          width: 16px;
+          height: 16px;
+        }
+      }
+      
+      .trust-text {
+        font-size: 0.75rem;
+        color: $nexus-secondary;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  // Loading animations
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .floating-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+    
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 6s ease-in-out infinite;
+      
+      &:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+      
+      &:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        top: 60%;
+        right: 10%;
+        animation-delay: -2s;
+      }
+      
+      &:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: -4s;
+      }
+    }
+  }
+  
+  // Password strength indicator
+  .password-strength {
+    margin-top: 0.5rem;
+    
+    .strength-bar {
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+      
+      .strength-fill {
+        height: 100%;
+        transition: all 0.3s ease;
+        border-radius: 2px;
+        
+        &.weak { background: $nexus-error; width: 25%; }
+        &.fair { background: $nexus-warning; width: 50%; }
+        &.good { background: $nexus-primary; width: 75%; }
+        &.strong { background: $nexus-success; width: 100%; }
+      }
+    }
+    
+    .strength-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      
+      &.weak { color: $nexus-error; }
+      &.fair { color: $nexus-warning; }
+      &.good { color: $nexus-primary; }
+      &.strong { color: $nexus-success; }
+    }
+  }
+  
+  // Responsive adjustments for auth pages
+  @media (max-width: 768px) {
+    .auth-container {
+      padding: 1rem;
+    }
+    
+    .auth-card {
+      margin: 0;
+      border-radius: $border-radius;
+      padding: 1.5rem !important;
+    }
+    
+    .cl-socialButtonsBlockButton {
+      font-size: 0.875rem !important;
+    }
+    
+    .feature-item {
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+    
+    .auth-brand {
+      margin-bottom: 1.5rem;
+      
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+      
+      .brand-name {
+        font-size: 1.5rem;
+      }
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .auth-card {
+      padding: 1.25rem !important;
+    }
+    
+    .cl-headerTitle {
+      font-size: 1.5rem !important;
+    }
+    
+    .cl-formFieldInput {
+      padding: 0.625rem 0.875rem !important;
+    }
+  }
+  
+  // Dark mode support for auth pages
+  @media (prefers-color-scheme: dark) {
+    .auth-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-color: #334155;
+    }
+    
+    .brand-tagline,
+    .text-muted {
+      color: #94a3b8 !important;
+    }
+    
+    .cl-formFieldInput {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: white !important;
+      
+      &::placeholder {
+        color: #64748b !important;
+      }
+      
+      &:focus {
+        border-color: $nexus-primary !important;
+        background: #1e293b !important;
+      }
+    }
+    
+    .cl-formFieldLabel {
+      color: #e2e8f0 !important;
+    }
+    
+    .cl-socialButtonsBlockButton {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+      
+      &:hover {
+        background: #334155 !important;
+        border-color: $nexus-primary !important;
+      }
+    }
+    
+    .cl-dividerText {
+      background: #1e293b !important;
+      color: #94a3b8 !important;
+    }
+  }
+  
+  // Print styles for auth pages
+  @media print {
+    .auth-container {
+      background: white !important;
+      
+      &::before {
+        display: none;
+      }
+    }
+    
+    .auth-card {
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+      background: white !important;
+    }
+    
+    .floating-shapes {
+      display: none;
+    }
+  }
+  
+  // High contrast mode support
+  @media (prefers-contrast: high) {
+    .auth-card {
+      border: 2px solid #000 !important;
+    }
+    
+    .cl-formFieldInput {
+      border: 2px solid #000 !important;
+      
+      &:focus {
+        border: 3px solid #000 !important;
+      }
+    }
+    
+    .cl-formButtonPrimary {
+      border: 2px solid #000 !important;
+    }
+  }
+  
+  // Reduced motion support
+  @media (prefers-reduced-motion: reduce) {
+    .floating-shapes .shape {
+      animation: none;
+    }
+    
+    .cl-formFieldInput,
+    .cl-formButtonPrimary,
+    .cl-socialButtonsBlockButton {
+      transition: none !important;
+    }
+  }

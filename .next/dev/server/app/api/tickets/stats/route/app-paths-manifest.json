@@ -1,0 +1,3 @@
+{
+  "/api/tickets/stats/route": "app/api/tickets/stats/route.js"
+}

@@ -1,0 +1,298 @@
+// Attendance Page Styles
+.attendance-page {
+    .nav-pills {
+      .nav-link {
+        border-radius: $border-radius;
+        padding: 0.75rem 1rem;
+        font-weight: 500;
+        color: $nexus-secondary;
+        transition: all 0.2s ease;
+        
+        &.active {
+          background: $nexus-primary;
+          color: white;
+          box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        &:hover:not(.active) {
+          background: $nexus-primary-50;
+          color: $nexus-primary;
+        }
+      }
+    }
+  }
+  
+  // Time Tracker Styles
+  .time-tracker {
+    .current-status {
+      .status-badge {
+        .status-active, .status-inactive {
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          font-weight: 600;
+          display: inline-block;
+        }
+        
+        .status-active {
+          background: rgba(16, 185, 129, 0.1);
+          color: $nexus-success;
+          border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .status-inactive {
+          background: rgba(100, 116, 139, 0.1);
+          color: $nexus-secondary;
+          border: 1px solid rgba(100, 116, 139, 0.2);
+        }
+      }
+      
+      .session-info {
+        .info-item {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 0.5rem;
+          
+          .label {
+            color: $nexus-secondary;
+          }
+          
+          .value {
+            font-weight: 500;
+            color: $nexus-secondary-dark;
+          }
+        }
+      }
+    }
+    
+    .action-buttons {
+      .btn {
+        min-width: 140px;
+      }
+      
+      .completed-session {
+        .display-6 {
+          font-size: 3rem;
+        }
+      }
+    }
+    
+    .quick-stats {
+      .stat-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+        
+        .stat-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-right: 1rem;
+          
+          i {
+            font-size: 1.25rem;
+          }
+        }
+        
+        .stat-content {
+          .stat-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+          }
+          
+          .stat-label {
+            font-size: 0.875rem;
+            color: $nexus-secondary;
+          }
+        }
+      }
+    }
+    
+    .info-box {
+      .info-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      
+      .info-label {
+        font-size: 0.875rem;
+        color: $nexus-secondary;
+      }
+    }
+  }
+  
+  // Attendance Stats Styles
+  .attendance-stats {
+    .stat-card {
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $box-shadow-lg;
+      }
+      
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        i {
+          font-size: 1.5rem;
+        }
+      }
+      
+      .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      
+      .stat-title {
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      
+      .stat-subtitle {
+        font-size: 0.75rem;
+      }
+    }
+    
+    .metric-item {
+      .metric-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+      
+      .metric-label {
+        font-size: 0.875rem;
+        color: $nexus-secondary;
+      }
+    }
+  }
+  
+  // Leave Management Styles
+  .leave-management {
+    .modal {
+      backdrop-filter: blur(4px);
+    }
+    
+    .holidays-list {
+      .holiday-item {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #e2e8f0;
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        .holiday-date {
+          min-width: 50px;
+          
+          .date-day {
+            font-size: 1.25rem;
+            line-height: 1;
+          }
+          
+          .date-month {
+            line-height: 1;
+          }
+        }
+      }
+    }
+    
+    .leave-balance {
+      .balance-item {
+        font-size: 0.875rem;
+      }
+    }
+  }
+  
+  // Attendance History Styles
+  .attendance-history {
+    .table {
+      th {
+        font-weight: 600;
+        color: $nexus-secondary-dark;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      
+      td {
+        vertical-align: middle;
+      }
+    }
+    
+    .summary-item {
+      .summary-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+      
+      .summary-label {
+        font-size: 0.875rem;
+        color: $nexus-secondary;
+      }
+    }
+  }
+  
+  // Attendance Header Styles
+  .attendance-header {
+    .avatar {
+      width: 50px;
+      height: 50px;
+      
+      i {
+        font-size: 1.25rem;
+      }
+    }
+    
+    .quick-stats-row {
+      .stat-item {
+        i {
+          font-size: 1.5rem;
+          margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+          font-size: 0.875rem;
+          font-weight: 600;
+          margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+          font-size: 0.75rem;
+          color: $nexus-secondary;
+        }
+      }
+    }
+  }
+  
+  // Color utility classes
+  .bg-primary-soft { background: rgba(99, 102, 241, 0.1); }
+  .bg-success-soft { background: rgba(16, 185, 129, 0.1); }
+  .bg-warning-soft { background: rgba(245, 158, 11, 0.1); }
+  .bg-info-soft { background: rgba(6, 182, 212, 0.1); }
+  .bg-danger-soft { background: rgba(239, 68, 68, 0.1); }
+  .bg-purple-soft { background: rgba(139, 92, 246, 0.1); }
+  
+  .text-purple { color: #8b5cf6; }
+  .text-blue { color: #3b82f6; }
+
+
+  .period-selector{
+    display: flex;
+    flex-direction: column;
+  }

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/assets/page.tsx"],"sourcesContent":["'use client';\n\nimport { useEffect } from 'react';\nimport { useToast } from '../../../components/toasts/ToastContainer';\n\nexport default function Assets() {\n    const { showToast } = useToast();\n\n    const showSuccessToast = () => {\n      showToast({\n        title: 'Success!',\n        message: 'Your action was completed successfully.',\n        type: 'success',\n        date: new Date().toISOString(),\n        autoHide: false,\n        \n      });\n    };\n  \n    return (\n      <button onClick={showSuccessToast} className=\"btn btn-primary\">\n        Show Toast\n      </button>\n    );\n}"],"names":[],"mappings":";;;;;AAGA;AAHA;;;AAKe,SAAS;IACpB,MAAM,EAAE,SAAS,EAAE,GAAG,IAAA,4KAAQ;IAE9B,MAAM,mBAAmB;QACvB,UAAU;YACR,OAAO;YACP,SAAS;YACT,MAAM;YACN,MAAM,IAAI,OAAO,WAAW;YAC5B,UAAU;QAEZ;IACF;IAEA,qBACE,0YAAC;QAAO,SAAS;QAAkB,WAAU;kBAAkB;;;;;;AAIrE"}}]
+}

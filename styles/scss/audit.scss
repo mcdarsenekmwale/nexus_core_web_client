@@ -1,0 +1,186 @@
+// Audit Log OffCanvas Styles
+// ===========================
+
+.audit-details-offcanvas {
+    .offcanvas-end {
+      width: 500px;
+      border-left: 1px solid var(--border);
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+  
+    .audit-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      i {
+        font-size: 1.25rem;
+      }
+    }
+  
+    .nav-pills {
+      .nav-link {
+        border-radius: 4px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        
+        &.active {
+          background: $nexus-primary;
+          color: white;
+          box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+        }
+  
+        &.not-active {
+          color: var(--nav-pills-link-text);
+          background: var(--nav-pills-link-bg);
+        }
+      }
+    }
+  
+    .details-container,
+    .changes-comparison,
+    .changes-diff,
+    .changes-simple {
+      pre {
+        font-family: 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+        font-size: 0.7rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+    }
+  
+    .change-section {
+      pre {
+        max-height: 150px;
+        overflow: auto;
+      }
+    }
+  
+    .metadata-tab {
+      code {
+        background: var(--bg-light);
+        padding: 0.125rem 0.25rem;
+        border-radius: 3px;
+        font-size: 0.7rem;
+        color: var(--text);
+      }
+    }
+  
+    // Fancy scrollbars
+    .details-container,
+    .change-section pre {
+      &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      
+      &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 2px;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 2px;
+      }
+      
+      &::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
+      }
+    }
+  
+    // Animation for tab content
+    .tab-content {
+      animation: fadeIn 0.3s ease-out;
+    }
+  
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    // Status badges
+    .badge {
+      &.audit-badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+        font-weight: 500;
+        
+        i {
+          font-size: 0.6rem;
+        }
+      }
+    }
+  
+    // Compact spacing
+    .compact-section {
+      .row {
+        margin-bottom: 0.5rem;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  
+    // Responsive adjustments
+    @media (max-width: 768px) {
+      .offcanvas-end {
+        width: 100%;
+      }
+      
+      .changes-comparison {
+        .col-md-6 {
+          margin-bottom: 1rem;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
+  
+  // Dark theme adjustments
+  [data-theme="dark"] {
+    .audit-details-offcanvas {
+      .change-section {
+        &.bg-danger-subtle {
+          background: rgba($nexus-error, 0.1) !important;
+        }
+        
+        &.bg-success-subtle {
+          background: rgba($nexus-success, 0.1) !important;
+        }
+      }
+      
+      .details-container,
+      .metadata-tab code {
+        background: var(--bg-light);
+      }
+    }
+  }
+  
+  // Floating badge animation
+  @keyframes pulseBadge {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+  }
+  
+  .position-absolute.top-0.start-0 {
+    .badge {
+      animation: pulseBadge 2s ease-in-out infinite;
+    }
+  }

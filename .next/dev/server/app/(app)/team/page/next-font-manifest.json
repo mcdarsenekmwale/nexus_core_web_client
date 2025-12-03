@@ -1,0 +1,8 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/clients/web-app/app/(app)/team/page": []
+  },
+  "appUsingSizeAdjust": false,
+  "pagesUsingSizeAdjust": false
+}

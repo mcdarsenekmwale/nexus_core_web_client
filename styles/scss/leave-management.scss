@@ -1,0 +1,705 @@
+// Leave Management Styles
+// =======================
+
+.leave-management {
+    .min-h-screen {
+      min-height: 100vh;
+    }
+  
+    .bg-gray-50\/30 {
+      background-color: rgba(var(--muted), 0.3);
+    }
+  }
+  
+  // Loading Skeleton
+  .leave-skeleton {
+    .animate-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  
+    .h-8 {
+      height: 2rem;
+    }
+  
+    .h-24 {
+      height: 6rem;
+    }
+  
+    .h-64 {
+      height: 16rem;
+    }
+  
+    .h-32 {
+      height: 8rem;
+    }
+  
+    .bg-gray-200 {
+      background-color: var(--muted);
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .5;
+    }
+  }
+  
+  // Balance Cards
+  .balance-card {
+    background: var(--card);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--box-shadow);
+    transition: all 0.3s ease;
+  
+    &:hover {
+      box-shadow: var(--box-shadow-lg);
+      transform: translateY(-2px);
+    }
+  
+    .balance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+  
+      .balance-title {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+  
+      .balance-days {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+    }
+  
+    .progress-bar {
+      width: 100%;
+      background-color: var(--muted);
+      border-radius: 4px;
+      height: 4px;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+  
+      .progress-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+  
+        &.bg-blue-500 { background-color: $nexus-primary; }
+        &.bg-cyan-500 { background-color: $nexus-primary-light; }
+        &.bg-amber-500 { background-color: $nexus-warning; }
+      }
+    }
+  
+    .balance-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+  
+      .used-days, .remaining-days {
+        font-weight: 500;
+      }
+    }
+  }
+  
+  // Leave Request Cards
+  .leave-request-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: var(--bg-light);
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  
+    &:hover {
+      background: var(--bg-activity-item);
+      border-color: var(--border);
+      cursor: pointer;
+    }
+  
+    .request-main {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+  
+      .type-badge {
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: capitalize;
+  
+        &.bg-blue-100 {
+          background: rgba($nexus-primary, 0.1);
+          color: $nexus-primary;
+        }
+  
+        &.bg-cyan-100 {
+          background: rgba($nexus-primary-light, 0.1);
+          color: $nexus-primary-light;
+        }
+  
+        &.bg-amber-100 {
+          background: rgba($nexus-warning, 0.1);
+          color: $nexus-warning;
+        }
+  
+        &.bg-purple-100 {
+          background: rgba(#8b5cf6, 0.1);
+          color: #8b5cf6;
+        }
+  
+        &.bg-indigo-100 {
+          background: rgba(#6366f1, 0.1);
+          color: #6366f1;
+        }
+  
+        &.bg-gray-100 {
+          background: var(--muted);
+          color: var(--text-muted);
+        }
+      }
+  
+      .request-details {
+        .request-period {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: var(--text);
+          margin-bottom: 0.25rem;
+        }
+  
+        .request-meta {
+          font-size: 0.75rem;
+          color: var(--text-muted);
+        }
+      }
+    }
+  
+    .request-side {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+  
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.625rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        gap: 0.25rem;
+  
+        &.bg-yellow-100 {
+          background: rgba($nexus-warning, 0.1);
+          color: $nexus-warning;
+        }
+  
+        &.bg-green-100 {
+          background: rgba($nexus-success, 0.1);
+          color: $nexus-success;
+        }
+  
+        &.bg-red-100 {
+          background: rgba($nexus-error, 0.1);
+          color: $nexus-error;
+        }
+  
+        &.bg-gray-100 {
+          background: var(--muted);
+          color: var(--text-muted);
+        }
+      }
+  
+      .request-date {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+    }
+  }
+  
+  // Holiday Items
+  .holiday-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    background: var(--bg-light);
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+  
+    &:hover {
+      background: var(--bg-activity-item);
+      cursor: pointer;
+    }
+  
+    .holiday-main {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+  
+      .holiday-date {
+        text-align: center;
+        min-width: 2.5rem;
+  
+        .date-day {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: $nexus-primary;
+          line-height: 1;
+        }
+  
+        .date-month {
+          font-size: 0.625rem;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+      }
+  
+      .holiday-info {
+        .holiday-name {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: var(--text);
+          margin-bottom: 0.125rem;
+        }
+  
+        .holiday-description {
+          font-size: 0.75rem;
+          color: var(--text-muted);
+        }
+      }
+    }
+  
+    .holiday-type {
+      .type-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.625rem;
+        font-weight: 500;
+        text-transform: capitalize;
+  
+        &.bg-blue-100 {
+          background: rgba($nexus-primary, 0.1);
+          color: $nexus-primary;
+        }
+  
+        &.bg-gray-100 {
+          background: var(--muted);
+          color: var(--text-muted);
+        }
+      }
+    }
+  }
+  
+  // Empty State
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+  
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+  
+    .empty-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+  
+    .empty-description {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+  
+    .empty-action {
+      .btn {
+        padding: 0.5rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  // Modal Styles for Leave Form
+  .leave-form-modal {
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 1rem;
+  
+      .modal-container {
+        background: var(--card);
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--box-shadow-lg);
+        width: 100%;
+        max-width: 32rem;
+        position: relative;
+  
+        .modal-header {
+          padding: 1.5rem 1.5rem 0;
+  
+          .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+          }
+  
+          .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.25rem;
+            border-radius: var(--border-radius-sm);
+            transition: all 0.2s ease;
+            cursor: pointer;
+  
+            &:hover {
+              color: var(--text);
+              background: var(--muted);
+            }
+          }
+        }
+  
+        .modal-body {
+          padding: 1.5rem;
+  
+          .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+  
+            .form-group {
+              label {
+                display: block;
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--text);
+                margin-bottom: 0.5rem;
+              }
+  
+              .form-input, .form-select, .form-textarea {
+                width: 100%;
+                padding: 0.5rem 0.75rem;
+                border: 1px solid var(--border);
+                border-radius: var(--border-radius-sm);
+                background: var(--background);
+                color: var(--text);
+                font-size: 0.875rem;
+                transition: all 0.2s ease;
+  
+                &:focus {
+                  outline: none;
+                  border-color: $nexus-primary;
+                  box-shadow: 0 0 0 2px rgba($nexus-primary, 0.1);
+                }
+  
+                &:disabled {
+                  background: var(--muted);
+                  color: var(--text-muted);
+                  cursor: not-allowed;
+                }
+              }
+  
+              .form-textarea {
+                resize: vertical;
+                min-height: 80px;
+              }
+  
+              &.full-width {
+                grid-column: 1 / -1;
+              }
+            }
+          }
+        }
+  
+        .modal-footer {
+          padding: 0 1.5rem 1.5rem;
+          display: flex;
+          justify-content: flex-end;
+          gap: 0.75rem;
+  
+          .btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+  
+            &.btn-secondary {
+              background: var(--muted);
+              color: var(--text);
+              border: 1px solid var(--border);
+  
+              &:hover {
+                background: var(--border);
+              }
+            }
+  
+            &.btn-primary {
+              background: $nexus-primary;
+              color: white;
+              border: 1px solid $nexus-primary;
+  
+              &:hover {
+                background: $nexus-primary-dark;
+              }
+  
+              &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  // Status Badge Variants
+  .status-badge {
+    &-pending {
+      background: rgba($nexus-warning, 0.1) !important;
+      color: $nexus-warning !important;
+    }
+  
+    &-approved {
+      background: rgba($nexus-success, 0.1) !important;
+      color: $nexus-success !important;
+    }
+  
+    &-rejected {
+      background: rgba($nexus-error, 0.1) !important;
+      color: $nexus-error !important;
+    }
+  
+    &-cancelled {
+      background: var(--muted) !important;
+      color: var(--text-muted) !important;
+    }
+  }
+  
+  // Leave Type Colors
+  .leave-type {
+    &-annual {
+      background: rgba($nexus-primary, 0.1) !important;
+      color: $nexus-primary !important;
+    }
+  
+    &-sick {
+      background: rgba($nexus-primary-light, 0.1) !important;
+      color: $nexus-primary-light !important;
+    }
+  
+    &-personal {
+      background: rgba($nexus-warning, 0.1) !important;
+      color: $nexus-warning !important;
+    }
+  
+    &-maternity {
+      background: rgba(#8b5cf6, 0.1) !important;
+      color: #8b5cf6 !important;
+    }
+  
+    &-paternity {
+      background: rgba(#6366f1, 0.1) !important;
+      color: #6366f1 !important;
+    }
+  
+    &-unpaid {
+      background: var(--muted) !important;
+      color: var(--text-muted) !important;
+    }
+  }
+  
+  // Responsive Design
+  @media (max-width: 768px) {
+    .leave-management {
+      .max-w-7xl {
+        max-width: 100%;
+      }
+  
+      .p-4, .p-6, .p-8 {
+        padding: 1rem;
+      }
+    }
+  
+    .leave-request-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+  
+      .request-side {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  
+    .leave-form-modal {
+      .modal-overlay {
+        padding: 0.5rem;
+  
+        .modal-container {
+          .modal-body {
+            .form-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+        }
+      }
+    }
+  
+    .balance-card {
+      .balance-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .leave-management {
+      .grid-cols-1 {
+        grid-template-columns: 1fr;
+      }
+  
+      .lg\:grid-cols-3 {
+        grid-template-columns: 1fr;
+      }
+  
+      .lg\:col-span-2 {
+        grid-column: 1;
+      }
+  
+      .lg\:col-span-1 {
+        grid-column: 1;
+      }
+    }
+  
+    .holiday-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+  
+      .holiday-type {
+        align-self: flex-end;
+      }
+    }
+  }
+  
+  // Dark Theme Adjustments
+  [data-theme="dark"] {
+    .leave-management {
+      .bg-gray-50\/30 {
+        background-color: rgba(var(--muted), 0.1);
+      }
+    }
+  
+    .balance-card {
+      background: var(--card);
+      border-color: var(--border);
+    }
+  
+    .leave-request-card {
+      background: var(--bg-light);
+      
+      &:hover {
+        background: var(--bg-activity-item);
+      }
+    }
+  
+    .holiday-item {
+      background: var(--bg-light);
+      
+      &:hover {
+        background: var(--bg-activity-item);
+      }
+    }
+  }
+  
+  // Animation for modal entrance
+  @keyframes modalEntrance {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  .leave-form-modal .modal-container {
+    animation: modalEntrance 0.2s ease-out;
+  }
+  
+  // Hover effects
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--box-shadow-lg);
+    }
+  }
+  
+  // Focus states for accessibility
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: 2px solid $nexus-primary;
+    outline-offset: 2px;
+  }
+  
+  .btn:focus {
+    outline: 2px solid $nexus-primary;
+    outline-offset: 2px;
+  }
+  
+  // Print styles
+  @media print {
+    .leave-management {
+      .bg-gray-50\/30 {
+        background: white !important;
+      }
+  
+      .balance-card,
+      .leave-request-card,
+      .holiday-item {
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+  
+      .btn {
+        display: none !important;
+      }
+    }
+  }

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 30, "column": 0}, "map": {"version":3,"sources":["file:///Users/mcdarsenemwale/projects/dev/nexus-core-platform/clients/web-app/app/%28app%29/settings/%5Bsettings%5D/page.tsx"],"sourcesContent":["export default function Template({children}: { children: React.ReactNode }) {\n    return (\n        <div>\n            {children}\n        </div>\n    );\n}"],"names":[],"mappings":";;;;;;AAAe,SAAS,SAAS,EAAC,QAAQ,EAAgC;IACtE,qBACI,0YAAC;kBACI;;;;;;AAGb"}}]
+}

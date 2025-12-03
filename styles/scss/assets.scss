@@ -1,0 +1,893 @@
+// Asset Management Styles
+.required::after {
+    content: " *";
+    color: $nexus-error;
+  }
+  
+  // Timeline for approval history
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e2e8f0;
+    }
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    left: -2rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: $nexus-primary;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px $nexus-primary;
+  }
+  
+  .timeline-content {
+    background: white;
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+  
+  // Compact table styles
+  .table-compact {
+    th, td {
+      padding: 0.75rem;
+      font-size: 0.875rem;
+    }
+    
+    .btn-sm {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+    }
+  }
+  
+  // Status badges with smaller radius
+  .badge {
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  
+  // Form controls with less rounded corners
+  .form-control,
+  .form-select,
+  .btn {
+    border-radius: 6px;
+  }
+  
+  .card {
+    border-radius: 8px;
+  }
+  
+  // Progress bar styles
+  .progress {
+    border-radius: 4px;
+  }
+  
+  .progress-bar {
+    border-radius: 4px;
+  }
+
+
+  // Asset Inventory Styles
+// ======================
+
+.assets-inventory {
+  .nav-pills {
+    .nav-link {
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      
+      &.active {
+        background: $nexus-primary;
+        color: white;
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+      }
+
+      &.not-active {
+        color: var(--nav-pills-link-text);
+        background: var(--nav-pills-link-bg);
+      }
+      
+      &:hover:not(.active) {
+        background: $nexus-primary-50;
+        color: $nexus-primary;
+      }
+    }
+  }
+}
+
+// Assets Header
+.assets-header {
+  .period-selector {
+    display: flex;
+    flex-direction: column;
+    
+    .btn-group {
+      .btn {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+      }
+    }
+  }
+
+  .search-box {
+    .input-group {
+      .input-group-text {
+        background: var(--bg-light);
+        border-color: var(--border);
+        color: var(--text-muted);
+      }
+      
+      .form-control {
+        border-color: var(--border);
+        
+        &:focus {
+          border-color: $nexus-primary;
+          box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+        }
+      }
+    }
+  }
+}
+
+// Assets Stats
+.assets-stats {
+  .stat-card {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $box-shadow-lg;
+    }
+    
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      
+      i {
+        font-size: 1.25rem;
+      }
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    
+    .stat-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    
+    .stat-subtitle {
+      font-size: 0.75rem;
+    }
+  }
+
+  .category-distribution {
+    .progress {
+      background-color: var(--muted);
+    }
+  }
+}
+
+// Assets Grid
+.assets-grid {
+  .asset-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--border);
+    
+    &:hover {
+      box-shadow: $box-shadow;
+      transform: translateY(-1px);
+    }
+    
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      i {
+        font-size: 1.25rem;
+      }
+    }
+    
+    .financial-info {
+      .value-change {
+        font-size: 0.75rem;
+        
+        &.depreciated {
+          color: $nexus-error;
+        }
+        
+        &.appreciated {
+          color: $nexus-success;
+        }
+      }
+    }
+    
+    .maintenance-alerts {
+      .alert {
+        padding: 0.375rem 0.75rem;
+        margin-bottom: 0.5rem;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+        
+        i {
+          font-size: 0.875rem;
+        }
+        
+        small {
+          font-size: 0.75rem;
+        }
+      }
+    }
+    
+    .asset-tags {
+      .badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+      }
+    }
+  }
+}
+
+// Assets Table
+.assets-table {
+  .table {
+    th {
+      border-top: none;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: var(--table-text) !important;
+      background: var(--bg-table-header);
+      white-space: nowrap;
+    }
+    
+    td {
+      vertical-align: middle;
+      border-color: var(--border);
+      padding: 0.75rem 0.5rem;
+    }
+    
+    tr {
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: var(--tr-bg);
+      }
+      
+      &.table-active {
+        background-color: rgba($nexus-primary, 0.05);
+      }
+    }
+
+    .category-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      
+      i {
+        font-size: 1rem;
+      }
+    }
+    
+    .serial-number {
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.75rem;
+    }
+    
+    .status-badge, .condition-badge {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      min-width: 80px;
+      text-align: center;
+    }
+    
+    .financial-cell {
+      .current-value {
+        font-weight: 600;
+        color: var(--text);
+      }
+      
+      .purchase-price {
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+    }
+    
+    .assignment-info {
+      .assignee-name {
+        font-weight: 500;
+        color: var(--text);
+      }
+      
+      .assignment-date {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+    }
+  }
+
+  .bulk-actions-bar {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    
+    .btn-group {
+      .btn {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+      }
+    }
+  }
+}
+
+// Asset Form Modal
+.asset-form-modal {
+  .modal-content {
+    border: none;
+    box-shadow: $box-shadow-lg;
+    
+    .modal-header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      
+      .modal-title {
+        font-weight: 600;
+        color: var(--text);
+      }
+    }
+    
+    .modal-body {
+      padding: 1.5rem;
+      max-height: 70vh;
+      overflow-y: auto;
+      
+      .form-label {
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+      }
+      
+      .form-control, .form-select {
+        border-color: var(--border);
+        font-size: 0.875rem;
+        
+        &:focus {
+          border-color: $nexus-primary;
+          box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+        }
+        
+        &:disabled {
+          background-color: var(--muted);
+          color: var(--text-muted);
+        }
+      }
+      
+      .form-text {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+      
+      .specifications-textarea {
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 0.8rem;
+      }
+    }
+    
+    .modal-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+    }
+  }
+}
+
+// Maintenance Modal
+.maintenance-modal {
+  .modal-content {
+    border: none;
+    box-shadow: $box-shadow-lg;
+    
+    .asset-info-panel {
+      background: var(--bg-light);
+      border-radius: 4px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      
+      .asset-detail {
+        .label {
+          font-size: 0.75rem;
+          color: var(--text-muted);
+          margin-bottom: 0.25rem;
+        }
+        
+        .value {
+          font-size: 0.875rem;
+          color: var(--text);
+          font-weight: 500;
+        }
+      }
+    }
+    
+    .maintenance-type-select {
+      .form-select {
+        option {
+          padding: 0.5rem;
+        }
+        
+        option[value="routine"] {
+          color: $nexus-primary;
+        }
+        
+        option[value="repair"] {
+          color: $nexus-warning;
+        }
+        
+        option[value="upgrade"] {
+          color: $nexus-success;
+        }
+        
+        option[value="inspection"] {
+          color: $nexus-info;
+        }
+      }
+    }
+    
+    .cost-input {
+      .input-group-text {
+        background: var(--bg-light);
+        border-color: var(--border);
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Status and Condition Badges
+.status-badge {
+  &.badge {
+    &-available {
+      background: rgba($nexus-success, 0.1) !important;
+      color: $nexus-success !important;
+      border: 1px solid rgba($nexus-success, 0.2);
+    }
+    
+    &-assigned {
+      background: rgba($nexus-primary, 0.1) !important;
+      color: $nexus-primary !important;
+      border: 1px solid rgba($nexus-primary, 0.2);
+    }
+    
+    &-maintenance {
+      background: rgba($nexus-warning, 0.1) !important;
+      color: $nexus-warning !important;
+      border: 1px solid rgba($nexus-warning, 0.2);
+    }
+    
+    &-retired {
+      background: rgba($nexus-secondary, 0.1) !important;
+      color: $nexus-secondary !important;
+      border: 1px solid rgba($nexus-secondary, 0.2);
+    }
+    
+    &-lost {
+      background: rgba($nexus-error, 0.1) !important;
+      color: $nexus-error !important;
+      border: 1px solid rgba($nexus-error, 0.2);
+    }
+  }
+}
+
+.condition-badge {
+  &.badge {
+    &-excellent {
+      background: rgba($nexus-success, 0.1) !important;
+      color: $nexus-success !important;
+      border: 1px solid rgba($nexus-success, 0.2);
+    }
+    
+    &-good {
+      background: rgba($nexus-info, 0.1) !important;
+      color: $nexus-info !important;
+      border: 1px solid rgba($nexus-info, 0.2);
+    }
+    
+    &-fair {
+      background: rgba($nexus-warning, 0.1) !important;
+      color: $nexus-warning !important;
+      border: 1px solid rgba($nexus-warning, 0.2);
+    }
+    
+    &-poor {
+      background: rgba($nexus-error, 0.1) !important;
+      color: $nexus-error !important;
+      border: 1px solid rgba($nexus-error, 0.2);
+    }
+    
+    &-broken {
+      background: rgba(#374151, 0.1) !important;
+      color: #374151 !important;
+      border: 1px solid rgba(#374151, 0.2);
+    }
+  }
+}
+
+// Category Icons
+.category-icon {
+  &.laptop { background: rgba($nexus-primary, 0.1) !important; color: $nexus-primary !important; }
+  &.mobile { background: rgba($nexus-success, 0.1) !important; color: $nexus-success !important; }
+  &.tablet { background: rgba($nexus-info, 0.1) !important; color: $nexus-info !important; }
+  &.monitor { background: rgba($nexus-warning, 0.1) !important; color: $nexus-warning !important; }
+  &.accessory { background: rgba($nexus-purple, 0.1) !important; color: $nexus-purple !important; }
+  &.furniture { background: rgba($nexus-secondary, 0.1) !important; color: $nexus-secondary !important; }
+  &.other { background: rgba(#6b7280, 0.1) !important; color: #6b7280 !important; }
+}
+
+// Alert Styles for Assets
+.asset-alert {
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+  
+  &.maintenance-due {
+    background: rgba($nexus-warning, 0.1);
+    border: 1px solid rgba($nexus-warning, 0.2);
+    color: $nexus-warning;
+  }
+  
+  &.warranty-expiring {
+    background: rgba($nexus-error, 0.1);
+    border: 1px solid rgba($nexus-error, 0.2);
+    color: $nexus-error;
+  }
+  
+  i {
+    font-size: 0.875rem;
+    margin-right: 0.375rem;
+  }
+}
+
+// Empty States
+.empty-state {
+  .empty-icon {
+    font-size: 3rem;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+  
+  .empty-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  
+  .empty-description {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+}
+
+// Progress Bars
+.progress-thin {
+  height: 4px;
+  
+  &.progress-sm {
+    height: 3px;
+  }
+  
+  &.progress-xs {
+    height: 2px;
+  }
+}
+
+// Hover Effects
+.hover-lift {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $box-shadow-lg;
+  }
+}
+
+// Animation for asset cards
+@keyframes slideInAsset {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.asset-card {
+  animation: slideInAsset 0.3s ease-out;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .assets-header {
+    .search-filters {
+      .col-md-3, .col-md-2 {
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+  
+  .assets-stats {
+    .stat-card {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  .assets-grid {
+    .col-xl-4, .col-lg-6 {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  .assets-table {
+    .table-responsive {
+      font-size: 0.875rem;
+    }
+    
+    .bulk-actions-bar {
+      .d-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+        
+        .btn-group {
+          justify-content: center;
+        }
+      }
+    }
+    
+    .table {
+      td, th {
+        padding: 0.5rem 0.25rem;
+      }
+      
+      .dropdown {
+        .dropdown-menu {
+          position: fixed !important;
+          top: 50% !important;
+          left: 50% !important;
+          transform: translate(-50%, -50%) !important;
+          width: 90vw;
+        }
+      }
+    }
+  }
+  
+  .asset-form-modal, .maintenance-modal {
+    .modal-dialog {
+      margin: 0.5rem;
+      
+      .modal-content {
+        .modal-body {
+          padding: 1rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .assets-header {
+    .d-flex {
+      flex-direction: column;
+      gap: 1rem;
+      
+      .btn-group {
+        width: 100%;
+        
+        .btn {
+          flex: 1;
+        }
+      }
+    }
+  }
+  
+  .assets-table {
+    .table {
+      font-size: 0.8rem;
+      
+      th, td {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 120px;
+      }
+    }
+  }
+}
+
+// Dark theme adjustments
+[data-theme="dark"] {
+  .assets-table {
+    .table {
+      tr {
+        &.table-active {
+          background-color: rgba($nexus-primary, 0.1);
+        }
+      }
+    }
+  }
+  
+  .asset-card {
+    background: var(--card);
+    border-color: var(--border);
+    
+    .financial-info {
+      .value-change.depreciated {
+        color: lighten($nexus-error, 10%);
+      }
+      
+      .value-change.appreciated {
+        color: lighten($nexus-success, 10%);
+      }
+    }
+  }
+  
+  .asset-form-modal, .maintenance-modal {
+    .modal-content {
+      background: var(--card);
+      color: var(--text);
+      
+      .form-control, .form-select {
+        background: var(--background);
+        color: var(--text);
+        border-color: var(--border);
+        
+        &:focus {
+          background: var(--background);
+          color: var(--text);
+        }
+      }
+    }
+  }
+  
+  .category-icon {
+    &.laptop { background: rgba($nexus-primary, 0.2) !important; }
+    &.mobile { background: rgba($nexus-success, 0.2) !important; }
+    &.tablet { background: rgba($nexus-info, 0.2) !important; }
+    &.monitor { background: rgba($nexus-warning, 0.2) !important; }
+    &.accessory { background: rgba($nexus-purple, 0.2) !important; }
+    &.furniture { background: rgba($nexus-secondary, 0.2) !important; }
+    &.other { background: rgba(#6b7280, 0.2) !important; }
+  }
+}
+
+// Print styles
+@media print {
+  .assets-inventory {
+    .assets-header, .assets-stats, .bulk-actions-bar, .dropdown {
+      display: none !important;
+    }
+    
+    .assets-table {
+      .table {
+        border: 1px solid #000;
+        
+        th, td {
+          border: 1px solid #000;
+          color: #000 !important;
+          background: white !important;
+        }
+      }
+    }
+    
+    .asset-card {
+      border: 1px solid #000;
+      break-inside: avoid;
+      box-shadow: none !important;
+    }
+  }
+}
+
+// Utility classes for assets
+.asset-serial {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.75rem;
+  background: var(--bg-light);
+  padding: 0.125rem 0.375rem;
+  border-radius: 3px;
+  color: var(--text-muted);
+}
+
+.asset-value {
+  font-weight: 600;
+  color: var(--text);
+  
+  &.positive {
+    color: $nexus-success;
+  }
+  
+  &.negative {
+    color: $nexus-error;
+  }
+}
+
+.asset-tag {
+  font-size: 0.7rem;
+  padding: 0.125rem 0.375rem;
+  background: var(--bg-light);
+  color: var(--text);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+// Loading states
+.assets-loading {
+  .placeholder-glow {
+    .placeholder {
+      background: var(--muted);
+      border-radius: 3px;
+    }
+  }
+}
+
+// Custom scrollbar for asset modals
+.asset-modal-body {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: var(--muted);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}

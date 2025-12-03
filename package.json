@@ -1,0 +1,33 @@
+{
+  "name": "@nexuscore/web-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.10.0",
+    "@nexuscore/shared-types": "*",
+    "@popperjs/core": "^2.11.8",
+    "axios": "^1.6.0",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "next": "^16.0.3",
+    "react": "^19.2.0",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.2.0",
+    "sass": "^1.94.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.11",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "baseline-browser-mapping": "^2.8.32",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^16.0.3",
+    "typescript": "^5.7.3"
+  }
+}

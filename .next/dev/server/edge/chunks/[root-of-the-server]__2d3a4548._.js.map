@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/clients/web-app/middleware.ts"],"sourcesContent":["import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';\n\nconst isPublicRoute = createRouteMatcher([\n  '/',\n  '/sign-in(.*)',\n  '/sign-up(.*)',\n  '/api/webhooks/clerk',\n  '/api/health',\n]);\n\nconst isIgnoredRoute = createRouteMatcher(['/api/health']);\n\nexport default clerkMiddleware(async (auth, req) => {\n  if (isIgnoredRoute(req) || isPublicRoute(req)) {\n    return;\n  }\n\n  const session = await auth();\n\n  if (!session.userId) {\n    return session.redirectToSignIn({ returnBackUrl: req.url });\n  }\n});\n\nexport const config = {\n  matcher: [\n    '/((?!_next|[^?]*\\\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',\n    '/(api|trpc)(.*)',\n  ],\n};"],"names":[],"mappings":";;;;;;;;;;;;AAEA,MAAM,gBAAgB,mBAAmB;IACvC;IACA;IACA;IACA;IACA;CACD;AAED,MAAM,iBAAiB,mBAAmB;IAAC;CAAc;uCAE1C,gBAAgB,OAAO,MAAM;IAC1C,IAAI,eAAe,QAAQ,cAAc,MAAM;QAC7C;IACF;IAEA,MAAM,UAAU,MAAM;IAEtB,IAAI,CAAC,QAAQ,MAAM,EAAE;QACnB,OAAO,QAAQ,gBAAgB,CAAC;YAAE,eAAe,IAAI,GAAG;QAAC;IAC3D;AACF;AAEO,MAAM,SAAS;IACpB,SAAS;QACP;QACA;KACD;AACH"}}]
+}
